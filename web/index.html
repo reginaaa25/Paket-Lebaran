@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemesanan Sembako</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4d994;
+    margin: 0;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* ITEM STYLE */
+.item {
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.item-left input {
+    width: 18px;
+    height: 18px;
+}
+
+.harga {
+    font-size: 14px;
+    color: green;
+    font-weight: bold;
+}
+
+.qty {
+    margin-top: 8px;
+}
+
+.qty input {
+    width: 70px;
+    padding: 5px;
+}
+
+/* TOTAL */
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Paket Lebaran</h2>
+
+    <label>Nama</label>
+    <input type="text" id="nama">
+
+    <label>No HP</label>
+    <input type="text" id="hp">
+
+    <h3>Daftar Barang</h3>
+
+    <!-- ITEM -->
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Minyak Kita (dus)" data-harga="240000">
+                <span>Minyak Kita (dus)</span>
+            </label>
+            <div class="harga">Rp 240.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Minyak Bimoli 2L (dus)" data-harga="288000">
+                <span>Minyak Bimoli 2L (dus)</span>
+            </label>
+            <div class="harga">Rp 288.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Gula Pasir (kg)" data-harga="20000">
+                <span>Gula Pasir (kg)</span>
+            </label>
+            <div class="harga">Rp 20.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Telor (kg)" data-harga="32000">
+                <span>Telor (kg)</span>
+            </label>
+            <div class="harga">Rp 32.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+    
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Terigu Biasa" data-harga="10000">
+                <span>Terigu Biasa</span>
+            </label>
+            <div class="harga">Rp 10.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Terigu Segitiga Biru" data-harga="14000">
+                <span>Terigu Segitiga Biru</span>
+            </label>
+            <div class="harga">Rp 14.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Aci" data-harga="12000">
+                <span>Aci</span>
+            </label>
+            <div class="harga">Rp 12.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Bawang Merah" data-harga="50000">
+                <span>Bawang Merah</span>
+            </label>
+            <div class="harga">Rp 50.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Bawang putih" data-harga="50000">
+                <span>Bawang putih</span>
+            </label>
+            <div class="harga">Rp 50.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Tepung Ketan Rosebrand" data-harga="12000">
+                <span>Tepung Ketan Rosebrand</span>
+            </label>
+            <div class="harga">Rp 12.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Tepung Beras Rosebrand" data-harga="10000">
+                <span>Tepung Beras Rosebrand</span>
+            </label>
+            <div class="harga">Rp 10.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Gula Halus" data-harga="9000">
+                <span>Gula Halus</span>
+            </label>
+            <div class="harga">Rp 9.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Agar Walet" data-harga="6000">
+                <span>Agar Walet</span>
+            </label>
+            <div class="harga">Rp 6.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kecap Refill" data-harga="25000">
+                <span>Kecap Refill</span>
+            </label>
+            <div class="harga">Rp 25.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sasa 1/4" data-harga="15000">
+                <span>Sasa 1/4</span>
+            </label>
+            <div class="harga">Rp 15.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Penyedap" data-harga="5000">
+                <span>Penyedap</span>
+            </label>
+            <div class="harga">Rp 5.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Palmia" data-harga="9000">
+                <span>Palmia</span>
+            </label>
+            <div class="harga">Rp 9.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Muncang" data-harga="68000">
+                <span>Muncang</span>
+            </label>
+            <div class="harga">Rp 68.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kacang Tanah" data-harga="42000">
+                <span>Kacang Tanah</span>
+            </label>
+            <div class="harga">Rp 42.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Gula Merah" data-harga="12000">
+                <span>Gula Merah</span>
+            </label>
+            <div class="harga">Rp 12.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kecap Refill Bango" data-harga="40000">
+                <span>Kecap Refill Bango</span>
+            </label>
+            <div class="harga">Rp 40.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Mie Sedap Kuah (dus)" data-harga="130000">
+                <span>Mie Sedap Kuah (dus)</span>
+            </label>
+            <div class="harga">Rp 130.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Mie Sedap Goreng (dus)" data-harga="140000">
+                <span>Mie Sedap Goreng (dus)</span>
+            </label>
+            <div class="harga">Rp 140.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Indomie Kuah (dus)" data-harga="135000">
+                <span>Indomie Kuah (dus)</span>
+            </label>
+            <div class="harga">Rp 135.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Indomie Goreng (dus)" data-harga="140000">
+                <span>Indomie Goreng (dus)</span>
+            </label>
+            <div class="harga">Rp 140.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Astor" data-harga="40000">
+                <span>Astor</span>
+            </label>
+            <div class="harga">Rp 40.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sarden ABC Besar" data-harga="25000">
+                <span>Sarden ABC Besar</span>
+            </label>
+            <div class="harga">Rp 25.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sarden ABC Kecil" data-harga="12000">
+                <span>Sarden ABC Kecil</span>
+            </label>
+            <div class="harga">Rp 12.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sarden Brilian Besar" data-harga="25000">
+                <span>Sarden Brilian Besar</span>
+            </label>
+            <div class="harga">Rp 25.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sarden Brilian Kecil" data-harga="7000">
+                <span>Sarden Brilian Kecil</span>
+            </label>
+            <div class="harga">Rp 7.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Khong Guan" data-harga="130000">
+                <span>Khong Guan</span>
+            </label>
+            <div class="harga">Rp 130.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Susu Kaleng" data-harga="16000">
+                <span>Susu Kaleng</span>
+            </label>
+            <div class="harga">Rp 16.000/Kaleng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Good Day" data-harga="20000">
+                <span>Kopi Good Day</span>
+            </label>
+            <div class="harga">Rp 20.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Kapal Api" data-harga="20000">
+                <span>Kopi Kapal Api</span>
+            </label>
+            <div class="harga">Rp 20.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Luwak" data-harga="20000">
+                <span>Kopi Luwak</span>
+            </label>
+            <div class="harga">Rp 20.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Indocafe" data-harga="20000">
+                <span>Kopi Indocafe</span>
+            </label>
+            <div class="harga">Rp 20.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Top Aren" data-harga="20000">
+                <span>Kopi Top Aren</span>
+            </label>
+            <div class="harga">Rp 20.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Top White" data-harga="18000">
+                <span>Kopi Top White</span>
+            </label>
+            <div class="harga">Rp 18.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Top Murni" data-harga="11000">
+                <span>Kopi Top Murni</span>
+            </label>
+            <div class="harga">Rp 11.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Energen" data-harga="25000">
+                <span>Energen</span>
+            </label>
+            <div class="harga">Rp 25.000/Renceng</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sirup Bango" data-harga="25000">
+                <span>Sirup Bango</span>
+            </label>
+            <div class="harga">Rp 25.000/Botol</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sirup Marjan" data-harga="25000">
+                <span>Sirup Bango</span>
+            </label>
+            <div class="harga">Rp 25.000/Botol</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sirup ABC" data-harga="13000">
+                <span>Sirup ABC</span>
+            </label>
+            <div class="harga">Rp 13.000/Botol</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Fanta" data-harga="13000">
+                <span>Fanta</span>
+            </label>
+            <div class="harga">Rp 13.000/Botol</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Sprite" data-harga="13000">
+                <span>Sprite</span>
+            </label>
+            <div class="harga">Rp 13.000/Botol</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Kupu-Kupu" data-harga="25000">
+                <span>Kopi Kupu-Kupu</span>
+            </label>
+            <div class="harga">Rp 25.000/Pack</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Gajah" data-harga="18000">
+                <span>Kopi Gajah</span>
+            </label>
+            <div class="harga">Rp 18.000/Pack</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Mandalika" data-harga="18000">
+                <span>Kopi Mandalika</span>
+            </label>
+            <div class="harga">Rp 18.000/Pack</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Kopi Padasuka" data-harga="25000">
+                <span>Kopi Padasuka</span>
+            </label>
+            <div class="harga">Rp 25.000/Pack</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Teh Celup" data-harga="9000">
+                <span>Teh Celup</span>
+            </label>
+            <div class="harga">Rp 9.000/Pack</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="item-top">
+            <label class="item-left">
+                <input type="checkbox" value="Mama Lemon Besar" data-harga="12000">
+                <span>Mama Lemon Besar</span>
+            </label>
+            <div class="harga">Rp 12.000</div>
+        </div>
+        <div class="qty">
+            Jumlah: <input type="number" min="1" value="1">
+        </div>
+    </div>
+
+    <!-- TAMBAHAN -->
+    <label>Barang Tambahan atau Catatan</label>
+    <textarea id="tambahan" placeholder="Contoh: telur 1 kg atau Marjan rasa melon"></textarea>
+
+    <!-- TOTAL -->
+    <div class="total">
+        Total Barang: <span id="jumlah">0</span><br>
+        Total Harga: Rp <span id="total">0</span>
+    </div>
+
+    <button onclick="kirimWA()">Kirim ke WhatsApp</button>
+</div>
+
+<script>
+function hitungTotal() {
+    let items = document.querySelectorAll(".item");
+    let total = 0;
+    let jumlah = 0;
+
+    items.forEach(item => {
+        let checkbox = item.querySelector("input[type=checkbox]");
+        let qty = item.querySelector("input[type=number]").value;
+
+        if (checkbox.checked) {
+            let harga = checkbox.dataset.harga;
+            total += harga * qty;
+            jumlah += parseInt(qty);
+        }
+    });
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("jumlah").innerText = jumlah;
+}
+
+document.querySelectorAll("input").forEach(el => {
+    el.addEventListener("change", hitungTotal);
+});
+
+function kirimWA() {
+    let nama = document.getElementById("nama").value;
+    let hp = document.getElementById("hp").value;
+    let tambahan = document.getElementById("tambahan").value;
+
+    let items = document.querySelectorAll(".item");
+    let pesan = "PESANAN SEMBAKO\n\n";
+    pesan += "Nama: " + nama + "\n";
+    pesan += "No HP: " + hp + "\n\n";
+    pesan += "Pesanan:\n";
+
+    let total = 0;
+
+    items.forEach(item => {
+        let checkbox = item.querySelector("input[type=checkbox]");
+        let qty = item.querySelector("input[type=number]").value;
+
+        if (checkbox.checked) {
+            let harga = checkbox.dataset.harga;
+            let subtotal = harga * qty;
+            total += subtotal;
+
+            pesan += "- " + checkbox.value + " x" + qty + " = " + subtotal + "\n";
+        }
+    });
+
+    if (tambahan !== "") {
+        pesan += "\nTambahan: " + tambahan + "\n";
+    }
+
+    pesan += "\nTotal: Rp " + total;
+
+    let nomorAdmin = "62816315155"; // GANTI NOMOR
+    let url = "https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
